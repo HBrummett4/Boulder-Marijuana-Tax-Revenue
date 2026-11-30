@@ -78,7 +78,7 @@ Still to do: a second version of the share that separates out the excise tax (fo
 - 30 seconds between requests, and each file is downloaded once; later runs read the saved copy.
 - At most 11 requests on a fresh run (4 folder listings and 7 downloads). My run made 8, since the 2018–2020 reports were already saved. Chapter 9 reports that the portal stopped answering after 13 to 17 requests in a row on October 6, 2026.
 - Certificates are checked with the bundle; verification is never turned off.
-- [robots.txt and the portal's terms: state what they say once checked.]
+- robots.txt and terms: checked November 29, 2026. `https://documents.bouldercolorado.gov/robots.txt` doesn't exist, and neither the records portal nor bouldercolorado.gov publishes terms of use covering automated access. With no rules published, the collection follows the limits above.
 
 ## Personal information
 

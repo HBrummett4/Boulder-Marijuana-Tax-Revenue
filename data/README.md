@@ -16,11 +16,26 @@ The year-end revenue reports, exactly as downloaded from the City of Boulder's r
 
 The 2018–2020 reports were downloaded on October 19, 2026, during the Chapter 9 exercise (saved then as boulder-revenue-2018.pdf, -2019.pdf, and -2020.pdf), and copied here under new names, so they don't appear in download-log.csv.
 
-`01_collection.ipynb` writes `download-log.csv` here with the ID, date, and size of every file it downloads.
+`01_collection.ipynb` writes `raw/download-log.csv` with the ID, date, and size of every file it downloads.
 
 ## processed/
 
-Tables extracted from the PDFs. For each one, record which pages and which tool (pypdf, pdfplumber, or OCR) it came from.
+Tables extracted from the PDFs by `02_extraction.ipynb`.
+
+`revenue_long.csv` has one row per number read from a report:
+
+| Column | Meaning |
+|---|---|
+| report_year | The report the number was printed in (2018–2024) |
+| report_file | Its file in `raw/` |
+| page | The page it's on (1-based) |
+| tool | `pdfplumber` (text layer) or `tesseract` (OCR) |
+| source | `trend chart`, `distribution pie`, or `Table 1` |
+| year | The year the number describes |
+| measure | `medical`, `recreational`, `total` (trend chart); `medical_base`, `rec_base`, `rec_additional_excise`, `state_share_back` (pie); `sales_use_tax_total` (Table 1) |
+| amount | US dollars |
+
+A year printed in more than one report has a row for each printing.
 
 ## Known issues
 

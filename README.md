@@ -48,7 +48,7 @@ Start Jupyter from the activated prompt, so Tesseract can find its DLLs and lang
 
 - Every request sends a User-Agent with a contact address.
 - 30 seconds between requests, and each file is downloaded once; later runs read the saved copy.
-- About 11 requests in all. Chapter 9 reports that the portal stopped answering after 13 to 17 requests in a row on October 6, 2026.
+- About 8 requests in all. Chapter 9 reports that the portal stopped answering after 13 to 17 requests in a row on October 6, 2026.
 - Certificates are checked with the bundle; verification is never turned off.
 - [robots.txt and the portal's terms: state what they say once checked.]
 

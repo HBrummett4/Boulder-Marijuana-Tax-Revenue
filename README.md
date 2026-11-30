@@ -42,12 +42,6 @@ To come.
    jupyter notebook
    ```
 
-```
-conda env create -f environment.yml
-conda activate boulder-revenue
-jupyter notebook
-```
-
 Start Jupyter from the activated prompt, so Tesseract can find its DLLs and language files. Save `boulder-ca-bundle.pem`, the certificate bundle from Chapter 9 of *Web Data Science*, in `data/`. Put your email address in `HEADERS` in `notebooks/01_collection.ipynb`, and run it. Files already in `data/raw/` are not downloaded again.
 
 ## Collection rules

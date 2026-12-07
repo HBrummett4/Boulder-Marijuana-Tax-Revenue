@@ -14,6 +14,8 @@ report_year,report_file,page,tool,source,year,measure,amount
 2018,revenue-2018.pdf,9,tesseract,distribution pie,2018,state_share_back,727417
 2018,revenue-2018.pdf,2,pdfplumber,Table 1,2017,sales_use_tax_total,134538892
 2018,revenue-2018.pdf,2,pdfplumber,Table 1,2018,sales_use_tax_total,140648710
+2018,revenue-2018.pdf,10,pdfplumber,Other Tax Revenues,2017,rec_excise_tax,922447
+2018,revenue-2018.pdf,10,pdfplumber,Other Tax Revenues,2018,rec_excise_tax,930689
 2019,revenue-2019.pdf,8,tesseract,trend chart,2016,medical,794808
 2019,revenue-2019.pdf,8,tesseract,trend chart,2016,recreational,3802315
 2019,revenue-2019.pdf,8,tesseract,trend chart,2016,total,4597123
@@ -32,6 +34,8 @@ report_year,report_file,page,tool,source,year,measure,amount
 2019,revenue-2019.pdf,8,tesseract,distribution pie,2019,state_share_back,767885
 2019,revenue-2019.pdf,2,pdfplumber,Table 1,2018,sales_use_tax_total,140609751
 2019,revenue-2019.pdf,2,pdfplumber,Table 1,2019,sales_use_tax_total,141954650
+2019,revenue-2019.pdf,9,pdfplumber,Other Tax Revenues,2018,rec_excise_tax,930689
+2019,revenue-2019.pdf,9,pdfplumber,Other Tax Revenues,2019,rec_excise_tax,829596
 2020,revenue-2020.pdf,9,pdfplumber,trend chart,2017,medical,664193
 2020,revenue-2020.pdf,9,pdfplumber,trend chart,2017,recreational,4212735
 2020,revenue-2020.pdf,9,pdfplumber,trend chart,2017,total,4876928
@@ -68,6 +72,8 @@ report_year,report_file,page,tool,source,year,measure,amount
 2021,revenue-2021-12.pdf,9,pdfplumber,distribution pie,2021,state_share_back,867147
 2021,revenue-2021-12.pdf,2,pdfplumber,Table 1,2020,sales_use_tax_total,135195413
 2021,revenue-2021-12.pdf,2,pdfplumber,Table 1,2021,sales_use_tax_total,152302653
+2021,revenue-2021-12.pdf,2,pdfplumber,Other Tax Revenues,2020,rec_excise_tax,1024427
+2021,revenue-2021-12.pdf,2,pdfplumber,Other Tax Revenues,2021,rec_excise_tax,1345691
 2022,revenue-2022-12.pdf,9,pdfplumber,trend chart,2019,medical,298892
 2022,revenue-2022-12.pdf,9,pdfplumber,trend chart,2019,recreational,4660226
 2022,revenue-2022-12.pdf,9,pdfplumber,trend chart,2019,total,4959118
@@ -86,6 +92,8 @@ report_year,report_file,page,tool,source,year,measure,amount
 2022,revenue-2022-12.pdf,9,pdfplumber,distribution pie,2022,state_share_back,628675
 2022,revenue-2022-12.pdf,2,pdfplumber,Table 1,2021,sales_use_tax_total,152302653
 2022,revenue-2022-12.pdf,2,pdfplumber,Table 1,2022,sales_use_tax_total,169112615
+2022,revenue-2022-12.pdf,2,pdfplumber,Other Tax Revenues,2021,rec_excise_tax,1345691
+2022,revenue-2022-12.pdf,2,pdfplumber,Other Tax Revenues,2022,rec_excise_tax,771370
 2023,revenue-2023-12.pdf,9,pdfplumber,trend chart,2020,medical,302165
 2023,revenue-2023-12.pdf,9,pdfplumber,trend chart,2020,recreational,5353223
 2023,revenue-2023-12.pdf,9,pdfplumber,trend chart,2020,total,5655388
@@ -104,6 +112,8 @@ report_year,report_file,page,tool,source,year,measure,amount
 2023,revenue-2023-12.pdf,9,pdfplumber,distribution pie,2023,state_share_back,559088
 2023,revenue-2023-12.pdf,2,pdfplumber,Table 1,2022,sales_use_tax_total,169112615
 2023,revenue-2023-12.pdf,2,pdfplumber,Table 1,2023,sales_use_tax_total,175517129
+2023,revenue-2023-12.pdf,2,pdfplumber,Other Tax Revenues,2022,rec_excise_tax,771370
+2023,revenue-2023-12.pdf,2,pdfplumber,Other Tax Revenues,2023,rec_excise_tax,263911
 2024,revenue-2024-12.pdf,9,pdfplumber,trend chart,2021,medical,208408
 2024,revenue-2024-12.pdf,9,pdfplumber,trend chart,2021,recreational,5429871
 2024,revenue-2024-12.pdf,9,pdfplumber,trend chart,2021,total,5638279
@@ -122,3 +132,5 @@ report_year,report_file,page,tool,source,year,measure,amount
 2024,revenue-2024-12.pdf,9,pdfplumber,distribution pie,2024,state_share_back,529220
 2024,revenue-2024-12.pdf,2,pdfplumber,Table 1,2023,sales_use_tax_total,175517129
 2024,revenue-2024-12.pdf,2,pdfplumber,Table 1,2024,sales_use_tax_total,173908431
+2024,revenue-2024-12.pdf,2,pdfplumber,Other Tax Revenues,2023,rec_excise_tax,263911
+2024,revenue-2024-12.pdf,2,pdfplumber,Other Tax Revenues,2024,rec_excise_tax,156990

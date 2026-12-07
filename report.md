@@ -184,4 +184,4 @@ The method also matters beyond this question. Reading chart labels by their posi
 
 ## AI use
 
-I used Claude (Anthropic) throughout this project. It helped draft the proposal and README, wrote the starter collection notebook and the extraction and analysis notebooks, and drafted this report from the notebooks' results. I ran the collection, checked robots.txt and the city's terms myself, and reviewed and edited the notebooks and this report. Every number here comes from the notebooks' output.
+I used Claude Opus 5.5 to help organize and format the proposal and README, help write the code used in the starter collection notebook and the extraction and analysis notebooks, and drafted this report from the notebooks' results. I ran the collection, checked robots.txt and the city's terms myself, and reviewed and edited the notebooks and this report. Every number here comes from the notebooks' output.

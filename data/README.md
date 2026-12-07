@@ -22,22 +22,69 @@ The 2018–2020 reports were downloaded on October 19, 2026, during the Chapter 
 
 Tables extracted from the PDFs by `02_extraction.ipynb`.
 
-`revenue_long.csv` has one row per number read from a report:
+### Cleaning
 
-| Column | Meaning |
-|---|---|
-| report_year | The report the number was printed in (2018–2024) |
-| report_file | Its file in `raw/` |
-| page | The page it's on (1-based) |
-| tool | `pdfplumber` (text layer) or `tesseract` (OCR) |
-| source | `trend chart`, `distribution pie`, or `Table 1` |
-| year | The year the number describes |
-| measure | `medical`, `recreational`, `total` (trend chart); `medical_base`, `rec_base`, `rec_additional_excise`, `state_share_back` (pie); `sales_use_tax_total` (Table 1) |
-| amount | US dollars |
+The numbers come from chart labels and table rows, so "cleaning" here means turning labels into checked values:
 
-A year printed in more than one report has a row for each printing.
+1. **Read words with positions.** pdfplumber for pages with a text layer (2020–2024); Tesseract OCR for the image charts (2018–2019), at 300 and 400 dpi with three page-segmentation modes, combined, with duplicates removed.
+2. **Assign labels.** Each dollar label in a trend chart goes to the nearest year label; y-axis labels (left of x = 120) are dropped. In each year the largest label is the total, the smallest medical, the middle recreational. Pie slices are named by the nearest caption ("Share-Back", "Excise") and by matching the trend chart's medical figure.
+3. **Convert.** `$1,234,567` becomes the integer 1234567.
+4. **Validate.** A trend-chart year is kept only if total = medical + recreational within $10; a pie only if its recreational slices add up to the trend chart's recreational figure; Table 1 only if its headers are the report year and the year before. Anything that fails is printed and left out, not guessed. One value failed (2015 in the 2018 report, outside the series).
+5. **Keep every printing.** A year printed in more than one report gets a row for each printing; `03_analysis.ipynb` uses the latest and lists the differences in `output/tables/restatements.csv`.
+
+### Data dictionary
+
+`revenue_long.csv` has 135 rows, one per number read from a report:
+
+| Column | Type | Meaning |
+|---|---|---|
+| report_year | integer | The report the number was printed in (2018–2024) |
+| report_file | text | Its file in `raw/` |
+| page | integer | The page it's on (1-based) |
+| tool | text | `pdfplumber` (text layer) or `tesseract` (OCR) |
+| source | text | `trend chart`, `distribution pie`, `Table 1`, or `Other Tax Revenues` |
+| year | integer | The year the number describes |
+| measure | text | See below |
+| amount | integer | US dollars |
+
+| measure | Source | Meaning |
+|---|---|---|
+| `medical` | trend chart | Medical marijuana tax (3.86% base sales and use tax) |
+| `recreational` | trend chart | Recreational marijuana tax: 3.86% base + 3.5% additional + 5% excise |
+| `total` | trend chart | medical + recreational; excludes the state share-back |
+| `medical_base` | pie | Medical, 3.86% base tax (report year only) |
+| `rec_base` | pie | Recreational, 3.86% base tax |
+| `rec_additional_excise` | pie | Recreational, 3.5% additional tax + 5% excise tax |
+| `state_share_back` | pie | Colorado's share-back payment to the city |
+| `sales_use_tax_total` | Table 1 | Total sales and use tax, including audit revenue |
+| `rec_excise_tax` | Other Tax Revenues | Recreational marijuana 5% excise tax |
+
+### Sample
+
+The 11 rows the December 2024 report contributes for its own year and the year before (its trend chart also gives 2021–2023):
+
+| report_year | report_file | page | tool | source | year | measure | amount |
+|---|---|---|---|---|---|---|---|
+| 2024 | revenue-2024-12.pdf | 9 | pdfplumber | trend chart | 2024 | medical | 52937 |
+| 2024 | revenue-2024-12.pdf | 9 | pdfplumber | trend chart | 2024 | recreational | 2603695 |
+| 2024 | revenue-2024-12.pdf | 9 | pdfplumber | trend chart | 2024 | total | 2656633 |
+| 2024 | revenue-2024-12.pdf | 9 | pdfplumber | distribution pie | 2024 | medical_base | 52937 |
+| 2024 | revenue-2024-12.pdf | 9 | pdfplumber | distribution pie | 2024 | rec_base | 1262688 |
+| 2024 | revenue-2024-12.pdf | 9 | pdfplumber | distribution pie | 2024 | rec_additional_excise | 1341007 |
+| 2024 | revenue-2024-12.pdf | 9 | pdfplumber | distribution pie | 2024 | state_share_back | 529220 |
+| 2024 | revenue-2024-12.pdf | 2 | pdfplumber | Table 1 | 2023 | sales_use_tax_total | 175517129 |
+| 2024 | revenue-2024-12.pdf | 2 | pdfplumber | Table 1 | 2024 | sales_use_tax_total | 173908431 |
+| 2024 | revenue-2024-12.pdf | 2 | pdfplumber | Other Tax Revenues | 2023 | rec_excise_tax | 263911 |
+| 2024 | revenue-2024-12.pdf | 2 | pdfplumber | Other Tax Revenues | 2024 | rec_excise_tax | 156990 |
+
+## What's not here, and why
+
+- **Personal information.** The reports hold citywide totals only. The 2018 report's cover names a staff member with an email address and phone number; the extraction keeps only dollar figures, so none of that is in `processed/`.
+- **OCR page images.** Rendered in memory and never saved; the PDFs recreate them.
 
 ## Known issues
 
-- Some reports draw their marijuana charts as images, which need OCR.
-- A year can be printed in two reports; the later printing may be a restatement.
+- The 2018 and 2019 charts are images, read by OCR. Every value passed the checks above, but an OCR misread that happened to keep a year's sum would not be caught.
+- A year can be printed in more than one report, and later printings can be restatements (see `output/tables/restatements.csv`).
+- The 2020 report's Other Tax Revenues table isn't readable as text; 2020's excise figure comes from the 2021 report.
+- The state share-back is printed only for each report's own year, so it is missing for 2017.
